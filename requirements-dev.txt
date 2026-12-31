@@ -1,0 +1,6 @@
+# meu-primeiro-crud — dependências de DEV apenas (T7, A38)
+# Runtime intocado: requirements.txt não muda (o deploy da T9 instala só runtime).
+# Pisos definidos pelo zeus; versões reais instaladas no venv em 2026-12-31
+# (pip freeze filtrado, Python 3.14.9):
+pytest==9.2.0
+httpx==0.29.0
