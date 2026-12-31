@@ -1,0 +1,77 @@
+[
+ [
+  "--text on --bg",
+  15.71,
+  "AAA"
+ ],
+ [
+  "--text on --surface",
+  14.02,
+  "AAA"
+ ],
+ [
+  "--text on --raised",
+  12.76,
+  "AAA"
+ ],
+ [
+  "--muted on --bg",
+  7.43,
+  "AAA"
+ ],
+ [
+  "--muted on --surface",
+  6.63,
+  "AA"
+ ],
+ [
+  "--accent on --bg",
+  11.59,
+  "AAA"
+ ],
+ [
+  "--accent on --surface",
+  10.35,
+  "AAA"
+ ],
+ [
+  "--accent-ink on --accent",
+  11.0,
+  "AAA"
+ ],
+ [
+  "--danger on --bg",
+  3.17,
+  "AA-large"
+ ],
+ [
+  "--danger on --surface",
+  2.83,
+  "FAIL"
+ ],
+ [
+  "#fff on --danger(confirm btn)",
+  5.97,
+  "AA"
+ ],
+ [
+  "--danger-ink on --danger-soft",
+  10.12,
+  "AAA"
+ ],
+ [
+  "--type-filme-ink on chip",
+  7.03,
+  "AAA"
+ ],
+ [
+  "--type-jogo-ink on chip",
+  7.44,
+  "AAA"
+ ],
+ [
+  "--type-livro-ink on chip",
+  6.38,
+  "AA"
+ ]
+]

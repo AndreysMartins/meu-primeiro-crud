@@ -1,0 +1,75 @@
+{
+  "static_files": {
+    "static/index.html": {
+      "sha256": "de1049d8cac0964c1c04c28bb808e315876323160f42409cc34a0a2b7b407013",
+      "size": 3574,
+      "mtime": "2026-12-31T11:49:27.759525"
+    },
+    "static/css/styles.css": {
+      "sha256": "93e0dc0ccbf201f73a099472e11cc3b6e33b4b60b445f4e707f9675fa2f509c9",
+      "size": 6377,
+      "mtime": "2026-12-31T11:56:03.264358"
+    },
+    "static/js/app.js": {
+      "sha256": "4e17c04f20fdd65c3ddfdfba9d4f42bf18a465d393ec517bd18fbc5ce88775c4",
+      "size": 11872,
+      "mtime": "2026-12-31T11:50:20.594549"
+    },
+    "app.py": {
+      "sha256": "616d71bff44b143b411c97e15fee30e8445be0e2dcd85310276e533c32badeaa",
+      "size": 2201,
+      "mtime": "2026-12-31T11:47:01.755615"
+    },
+    "db.py": {
+      "sha256": "ef8082ec8e02f7790901166e00230622067859baada8a50cad8e23e858a3432e",
+      "size": 5552,
+      "mtime": "2026-12-31T11:44:53.918332"
+    },
+    "models.py": {
+      "sha256": "a5cb158967caf1eac4e3b500bffd26681ffc080cd89fa45fe96f7cca869968b5",
+      "size": 1448,
+      "mtime": "2026-12-31T11:44:53.844236"
+    },
+    "seed.py": {
+      "sha256": "eb70d43dae9291d1f4177f350a53a4bd24af6444dbfc7936dc608f6d9a6965f7",
+      "size": 1652,
+      "mtime": "2026-12-31T09:44:21.918096"
+    },
+    "data/crud.db": {
+      "sha256": "0969c7ff085a4a80b848e47250647f30860d7fa18d258227f6fe3f55352cd4cd",
+      "size": 8192,
+      "mtime": "2026-12-31T11:54:18.989317"
+    }
+  },
+  "before_shots": {
+    "banner-api.png": {
+      "sha256": "6f518b54234e3bd668e564bdcc9e5fc8ba1df6b37e8bf52a4bf7e619d68fff0c",
+      "size": 113624
+    },
+    "capa-quebrada.png": {
+      "sha256": "d12ec2ba29a9fd6fb93460befe3765f2c7cf6a50fc1c797dd508793af0399523",
+      "size": 31160
+    },
+    "grid-1440.png": {
+      "sha256": "38adcd79c58bf8c35dec5d22246f1df9749516ccd1cda4fb1e4ef79eb06bf3f7",
+      "size": 777438
+    },
+    "grid-375.png": {
+      "sha256": "6ddab4962df4495cf4fd9a864296a0eff70a17fc6f7a7813d10de546c2519ea4",
+      "size": 21298
+    },
+    "modal-criar.png": {
+      "sha256": "194fdc402749365b0c55dea0284d5b4cc4a38210abdec4c1f63da04e760c9579",
+      "size": 462631
+    },
+    "modal-excluir.png": {
+      "sha256": "b29937e50752337dfd273f56157bf24a7380b9ce2d4e25e8a8765aa48d0e0da9",
+      "size": 694917
+    },
+    "sem-result.png": {
+      "sha256": "2196097d3b0e1acc48c893ab5d8406cbb35b9b32c4b633a633ef788efe6c18e0",
+      "size": 19464
+    }
+  },
+  "captured_at": "2026-12-31T13:54:58"
+}

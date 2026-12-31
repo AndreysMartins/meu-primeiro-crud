@@ -1,0 +1,49 @@
+{
+ "captured": "2026-12-31",
+ "viewport_canon": [
+  "1440x1400",
+  "375x900"
+ ],
+ "files": {
+  "t6-depois-01-grid-1440.png": {
+   "bytes": 922195,
+   "sha256_16": "89bf6b69b6000e61",
+   "mtime": "2026-12-31T18:10:47"
+  },
+  "t6-depois-02-grid-375.png": {
+   "bytes": 45353,
+   "sha256_16": "d90ad73fa57f46e4",
+   "mtime": "2026-12-31T18:10:48"
+  },
+  "t6-depois-03-modal-criar.png": {
+   "bytes": 540804,
+   "sha256_16": "6db3f271ba9d96c6",
+   "mtime": "2026-12-31T17:55:14"
+  },
+  "t6-depois-04-modal-excluir.png": {
+   "bytes": 593767,
+   "sha256_16": "3c04c7f774977923",
+   "mtime": "2026-12-31T17:55:45"
+  },
+  "t6-depois-05-sem-result.png": {
+   "bytes": 25015,
+   "sha256_16": "2c6d0b23f0a61b68",
+   "mtime": "2026-12-31T17:55:48"
+  },
+  "t6-depois-06-capa-quebrada.png": {
+   "bytes": 68400,
+   "sha256_16": "c5a9f30df679080d",
+   "mtime": "2026-12-31T18:10:52"
+  },
+  "t6-depois-07-banner-api.png": {
+   "bytes": 107066,
+   "sha256_16": "4a264a4fdc80745d",
+   "mtime": "2026-12-31T17:59:43"
+  },
+  "t6-depois-08-skeleton.png": {
+   "bytes": 29370,
+   "sha256_16": "48bcb9401449a213",
+   "mtime": "2026-12-31T17:57:00"
+  }
+ }
+}
