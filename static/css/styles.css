@@ -1,0 +1,455 @@
+/* meu-primeiro-crud — styles.css
+ * T5: barra de busca/filtro/ordenação + grid + capa quebrada (placeholder estrutural).
+ * T6: acabamento visual sobre a identidade existente (fundo escuro + acento amarelo).
+ *     Tokens em :root, chips por tipo, cards com profundidade, focus-visible,
+ *     skeleton de carregamento e prefers-reduced-motion. Nenhuma dependência externa.
+ */
+
+/* ===== Tokens (Task 1) ================================================== */
+:root {
+  /* paleta base (identidade preservada da T5) */
+  --bg: #0f1115;
+  --surface: #1a1d24;
+  --raised: #21252e;        /* hover/modal levemente acima da superfície */
+  --border: #2c3140;
+  --border-soft: #262a33;
+  --text: #e8eaf0;
+  --muted: #9aa3b2;
+  --accent: #f5c518;
+  --accent-ink: #15171c;    /* texto sobre o acento */
+
+  /* tons de borda/fundo derivados (evita hex cru fora de :root) */
+  --border-hover: #3a4150;
+  --danger-border: #5a2c26;
+  --scroll-thumb: #2f3542;
+  --cover-a: #1f232c;       /* gradiente da moldura de capa */
+  --cover-b: #181b22;
+  --sk-mid: #2b303a;        /* meio do shimmer do skeleton */
+
+  /* estado de erro / exclusão */
+  --danger: #b3382c;
+  --danger-soft: #2a1512;
+  --danger-ink: #ffb3ab;
+  --warn-ink: #ff8b80;
+
+  /* chips por tipo (tinta clara sobre superfície escura — AA/AAA) */
+  --type-filme-bg: rgba(224, 106, 84, 0.16);
+  --type-filme-ink: #f0a894;
+  --type-jogo-bg: rgba(56, 189, 153, 0.16);
+  --type-jogo-ink: #7fd6b4;
+  --type-livro-bg: rgba(120, 140, 240, 0.16);
+  --type-livro-ink: #9fb0f5;
+
+  /* sombras — 2 níveis */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.12);
+  --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.5), 0 3px 8px rgba(0, 0, 0, 0.32);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  /* raios de canto */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  /* escala de espaçamento 4/8/12/16/24 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+
+  /* escala tipográfica */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fs-h1: 1.6rem;
+  --fs-h2: 1.2rem;
+  --fs-title: 1.05rem;
+  --fs-base: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+  --lh-base: 1.5;
+  --lh-tight: 1.2;
+  --track-tight: -0.01em;
+
+  /* movimento */
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+
+/* o app alterna visibilidade via atributo `hidden`; garante que ele vença
+   qualquer display declarado em classe (fix para .grid/.loading-state) */
+[hidden] { display: none !important; }
+
+html { scrollbar-color: var(--scroll-thumb) var(--bg); } /* borda da barra (decorativa) */
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(245, 197, 24, 0.28); color: var(--text); }
+
+/* anel de foco padronizado (Task 3) */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* ===== Cabeçalho ========================================================= */
+.site-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-5) 24px var(--s-4);
+  border-bottom: 1px solid var(--border);
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.site-header h1 {
+  margin: 0;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-tight);
+}
+.tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* ===== Barra de controle (Task 3) ======================================= */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding: var(--s-4) 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* campo de busca com ícone (SVG inline via data-uri; %23 = "#", cor sem hex cru) */
+#search-input {
+  flex: 1 1 240px;
+  font: inherit;
+  padding: 10px 14px 10px 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background-color: var(--surface);
+  color: var(--text);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 12px center;
+  background-size: 1.1rem 1.1rem;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+#search-input::placeholder { color: var(--muted); opacity: 0.9; }
+#search-input:hover { border-color: var(--border-hover); } /* hover sutil da borda */
+#search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.18);
+}
+
+#type-filter, #sort-filter {
+  font: inherit;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color var(--dur) var(--ease);
+}
+#type-filter:hover, #sort-filter:hover { border-color: var(--border-hover); }
+#type-filter:focus, #sort-filter:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.18);
+}
+
+/* ===== Botões (hierarquia: primário / secundário / fantasma / perigo) == */
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  padding: 10px 16px;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease),
+              transform var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease),
+              filter var(--dur) var(--ease);
+}
+button:active { transform: translateY(1px); }
+
+/* primário */
+.new-item-btn, #save-btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+}
+.new-item-btn:hover, #save-btn:hover { filter: brightness(1.07); box-shadow: var(--shadow-card-hover); }
+
+/* fantasma neutro (cancelar) */
+#cancel-btn, #cancel-delete-btn {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+#cancel-btn:hover, #cancel-delete-btn:hover { background: var(--raised); border-color: var(--border-hover); }
+
+/* fantasma por ação (editar) */
+.edit-btn {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-hover);
+  padding: 6px 10px;
+  font-size: var(--fs-sm);
+}
+.edit-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* perigo (excluir) */
+.delete-btn {
+  background: transparent;
+  color: var(--warn-ink);
+  border-color: var(--danger-border);
+  padding: 6px 10px;
+  font-size: var(--fs-sm);
+}
+.delete-btn:hover { border-color: var(--danger); background: var(--danger-soft); }
+
+/* perigo preenchido (confirmar exclusão) */
+#confirm-delete-btn {
+  background: var(--danger);
+  color: #fff; /* branco puro sobre vermelho #b3382c: contraste 5.97 (AA) */
+  font-weight: 600;
+}
+#confirm-delete-btn:hover { filter: brightness(1.08); }
+
+/* ===== Grid + cards (Task 2) ============================================ */
+main { padding: var(--s-5) 24px 96px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s-4);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+              border-color var(--dur) var(--ease);
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-hover);
+}
+
+/* wrapper estrutural da capa — mantém o aspect-ratio mesmo quando a URL quebra */
+.card-cover-wrap {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  background: linear-gradient(135deg, var(--cover-a) 0%, var(--cover-b) 100%);
+  border-bottom: 1px solid var(--border-soft);
+}
+.card-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* placeholder quando a URL quebra (Task 2): esconde o <img> quebrado e mostra
+   uma moldura autorada "Sem capa" (ícone SVG inline via data-uri). */
+.card-cover.is-placeholder { visibility: hidden; }
+.card-cover-wrap:has(.card-cover.is-placeholder)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%239aa3b2' stroke-width='2'%3E%3Crect x='10' y='14' width='44' height='36' rx='4'/%3E%3Ccircle cx='24' cy='27' r='4'/%3E%3Cpath d='M14 44l14-14 10 10 8-8 6 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 56px 56px;
+  opacity: 0.55;
+}
+.card-cover-wrap:has(.card-cover.is-placeholder)::before {
+  content: "Sem capa";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 12px;
+  text-align: center;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.72;
+}
+
+.card-body { padding: var(--s-3) var(--s-4) var(--s-4); display: flex; flex-direction: column; gap: 6px; flex: 1; }
+
+/* chip de tipo com cor por categoria */
+.card-type {
+  align-self: flex-start;
+  text-transform: uppercase;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
+  background: var(--raised);
+}
+.card-type.type-filme { background: var(--type-filme-bg); color: var(--type-filme-ink); }
+.card-type.type-jogo  { background: var(--type-jogo-bg);  color: var(--type-jogo-ink); }
+.card-type.type-livro { background: var(--type-livro-bg); color: var(--type-livro-ink); }
+
+.card-title { margin: 0; font-size: var(--fs-title); line-height: var(--lh-tight); letter-spacing: var(--track-tight); }
+.card-notes { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
+.card-rating { margin: 0; font-weight: 600; color: var(--accent); font-size: var(--fs-sm); }
+
+.card-actions { margin-top: auto; padding-top: var(--s-3); display: flex; gap: var(--s-2); }
+
+/* ===== Empty state / contador =========================================== */
+.empty-state {
+  margin: 32px auto;
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-base);
+  max-width: 32ch;
+}
+.site-footer {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  padding: var(--s-3) 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* ===== Banner de erro de API ============================================ */
+.error-banner {
+  margin: var(--s-4) 24px 0;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--danger-border);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--r-md);
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  font-size: var(--fs-sm);
+}
+.error-banner code { color: var(--text); background: rgba(0, 0, 0, 0.25); padding: 1px 5px; border-radius: var(--r-sm); }
+
+/* ===== Skeleton de carregamento (Task 4) =============================== */
+.loading-state {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s-4);
+}
+.skeleton-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.sk-cover { aspect-ratio: 3 / 4; width: 100%; }
+.sk-body { padding: var(--s-3) var(--s-4) var(--s-4); display: flex; flex-direction: column; gap: var(--s-2); }
+.sk-line { height: 12px; border-radius: var(--r-sm); }
+.sk-line.short { width: 45%; }
+.sk-line.long { width: 85%; }
+.sk-cover, .sk-line {
+  background: linear-gradient(90deg, var(--raised) 25%, var(--sk-mid) 37%, var(--raised) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s var(--ease) infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+/* ===== Modal (criar/editar + excluir) =================================== */
+dialog {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  padding: var(--s-5);
+  width: min(92vw, 480px);
+  box-shadow: var(--shadow-modal);
+}
+dialog::backdrop { background: rgba(4, 6, 10, 0.72); }
+dialog h2 { margin: 0 0 var(--s-4); font-size: var(--fs-h2); letter-spacing: var(--track-tight); }
+dialog label {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-bottom: var(--s-3);
+}
+dialog input, dialog select, dialog textarea {
+  width: 100%;
+  font: inherit;
+  margin-top: var(--s-1);
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color var(--dur) var(--ease);
+}
+dialog input:focus, dialog select:focus, dialog textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.18);
+}
+.form-actions { display: flex; justify-content: flex-end; gap: var(--s-2); margin-top: var(--s-4); }
+.form-errors {
+  color: var(--danger-ink);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--r-md);
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--fs-sm);
+}
+.delete-modal { width: min(92vw, 420px); }
+#delete-message { margin: 0 0 var(--s-2); color: var(--text); }
+#delete-message strong { color: var(--warn-ink); }
+
+/* ===== Mobile (375px) =================================================== */
+@media (max-width: 480px) {
+  .site-header, .controls, main, .site-footer { padding-left: 16px; padding-right: 16px; }
+  .header-top { flex-wrap: wrap; }
+  /* T5 (A33): busca e selects ocupam a linha inteira, sem estourar 375px */
+  #search-input { flex: 1 1 100%; }
+  #type-filter, #sort-filter { flex: 1 1 calc(50% - 6px); padding: 10px; font-size: var(--fs-sm); }
+  main { padding-top: var(--s-4); }
+}
+
+/* ===== Movimento reduzido (Task 4) ====================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card:hover { transform: none; }
+  button:active { transform: none; }
+  .sk-cover, .sk-line { animation: none; background: var(--raised); }
+}
