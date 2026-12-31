@@ -1,0 +1,7 @@
+# meu-primeiro-crud — runtime (M1)
+# Pisos definidos pelo zeus: pydantic>=2.12 é o mínimo com suporte a Python 3.14 (verificado via pip index em 2026-12-31).
+fastapi>=0.115
+pydantic>=2.12
+uvicorn[standard]>=0.30
+
+# pytest>=8 entra apenas na T7 (robustez/testes) — não instalar antes.

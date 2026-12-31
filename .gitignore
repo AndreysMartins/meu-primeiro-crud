@@ -1,0 +1,17 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# SQLite (o banco vive em data/, nunca no repo)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+*.db
+
+# Ambiente
+.env
+
+# contrato da vitrine (T8): o diretorio data/ inteiro jamais e trackeado
+data/
